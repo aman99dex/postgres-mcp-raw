@@ -1,4 +1,4 @@
-# postgres-mcp-raw
+# Postgres MCP server in Go, with no SDK
 
 A Model Context Protocol server for Postgres, written directly on JSON-RPC in Go. No MCP SDK.
 An AI agent can look at tables, run queries and, if its token allows it, change rows.
@@ -139,3 +139,9 @@ Use a disposable Postgres: the tests drop and create roles.
 ## Read more
 
 [`docs/WHAT_BROKE.md`](docs/WHAT_BROKE.md) · [`docs/adr/`](docs/adr/) · [`LEARN.md`](LEARN.md), the project taught from zero
+
+## Related projects
+
+- [agent-code-sandbox](https://github.com/aman99dex/agent-code-sandbox): run AI-generated Python safely in gVisor
+- [agent-approval-gate](https://github.com/aman99dex/agent-approval-gate): human approval before an agent does anything risky
+- [orbis](https://github.com/aman99dex/orbis): local-first knowledge base with a built-in MCP server
