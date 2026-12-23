@@ -1,0 +1,14 @@
+# Demo database only. The passwords are public: do not expose the port.
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: dev, POSTGRES_DB: demo }
+    ports: ["127.0.0.1:55433:5432"]
+    volumes:
+      - ./demo/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+      - ./demo/demo.sql:/demo/demo.sql:ro
+      - ./setup.sql:/demo/setup.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U postgres -d demo -c 'select 1 from pg_roles where rolname = $$q$$mcp_writer$$q$$' | grep -q '1 row'"]
+      interval: 1s
+      retries: 60

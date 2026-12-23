@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: dev }
+        ports: ["55432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+      - run: go test -race ./...
+        env: { MCP_TEST_ADMIN_URL: "postgres://postgres:dev@127.0.0.1:55432/postgres" }
+  e2e:
+    name: official SDK and conformance suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - uses: astral-sh/setup-uv@v7
+      - run: docker compose up -d --wait
+      - run: go build -o bin/postgres-mcp-raw .
+      - run: uv run scripts/e2e.py bin/postgres-mcp-raw
