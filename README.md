@@ -147,3 +147,7 @@ Use a disposable Postgres: the tests drop and create roles.
 - [agent-code-sandbox](https://github.com/aman99dex/agent-code-sandbox): run AI-generated Python safely in gVisor
 - [agent-approval-gate](https://github.com/aman99dex/agent-approval-gate): human approval before an agent does anything risky
 - [orbis](https://github.com/aman99dex/orbis): local-first knowledge base with a built-in MCP server
+
+## License
+
+[MIT](LICENSE).
