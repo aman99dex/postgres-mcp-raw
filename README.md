@@ -1,3 +1,5 @@
+<img src="docs/banner.svg" width="100%" alt="Postgres MCP. With a read-only login a SELECT goes through and a DELETE is stopped by Postgres itself.">
+
 # Postgres MCP server in Go, with no SDK
 
 A Model Context Protocol server for Postgres, written directly on JSON-RPC in Go. No MCP SDK.
